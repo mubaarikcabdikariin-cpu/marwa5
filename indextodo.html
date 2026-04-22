@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qalabkaaga Dashboard-ka</title>
+    <h2>My Projects</h2>
+
+<a href="calculator.html">Calculator</a><br>
+    <style>
+        :root {
+            --bg-color: #080808;
+            --card-bg: #141414;
+            --text-color: #ffffff;
+            --gold: #ffcc00;
+            --btn-bg: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 40px 20px;
+        }
+
+        /* Saacadda */
+        .clock-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #clock {
+            font-size: 4rem;
+            color: var(--gold);
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+        }
+
+        .date {
+            color: #888;
+            letter-spacing: 2px;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 204, 0, 0.1);
+            width: 350px;
+        }
+
+        h2 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.2);
+            padding-bottom: 10px;
+        }
+
+        /* Xisaabiyaha */
+        #display {
+            width: 100%;
+            height: 60px;
+            background: rgba(0,0,0,0.3);
+            border: none;
+            color: var(--gold);
+            text-align: right;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-grid button {
+            height: 55px;
+            border-radius: 12px;
+            border: none;
+            background: var(--btn-bg);
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .calc-grid button:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        /* Todo App */
+        .todo-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        #todoInput {
+            flex: 1;
+            background: #222;
+            border: 1px solid #333;
+            padding: 10px;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        #todoInput:focus { border-color: var(--gold); }
+
+        .add-btn {
+            background: var(--gold);
+            border: none;
+            padding: 0 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        ul { list-style: none; }
+
+        li {
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .del-task { color: #ff4d4d; cursor: pointer; border: none; background: none; }
+
+        .done { text-decoration: line-through; opacity: 0.4; }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <div id="clock">00:00:00</div>
+        <div class="date" id="dateText">MAALIN, TAARIIKH</div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="card">
+            <h2>Xisaabiye Casri Ah</h2>
+            <input type="text" id="display" disabled placeholder="0">
+            <div class="calc-grid">
+                <button onclick="clearDisplay()" style="color:red">C</button>
+                <button onclick="deleteLast()">⌫</button>
+                <button onclick="appendToDisplay('/')">/</button>
+                <button onclick="appendToDisplay('*')">×</button>
+                
+                <button onclick="appendToDisplay('7')">7</button>
+                <button onclick="appendToDisplay('8')">8</button>
+                <button onclick="appendToDisplay('9')">9</button>
+                <button onclick="appendToDisplay('-')">-</button>
+
+                <button onclick="appendToDisplay('4')">4</button>
+                <button onclick="appendToDisplay('5')">5</button>
+                <button onclick="appendToDisplay('6')">6</button>
+                <button onclick="appendToDisplay('+')">+</button>
+
+                <button onclick="appendToDisplay('1')">1</button>
+                <button onclick="appendToDisplay('2')">2</button>
+                <button onclick="appendToDisplay('3')">3</button>
+                <button onclick="calculate()" style="background:var(--gold); color:black; grid-row: span 2; height: 120px;">=</button>
+
+                <button onclick="appendToDisplay('0')" style="grid-column: span 2; width:100%">0</button>
+                <button onclick="appendToDisplay('.')">.</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Liiska Hawlaha</h2>
+            <div class="todo-box">
+                <input type="text" id="todoInput" placeholder="Qor hawl cusub...">
+                <button class="add-btn" onclick="addTodo()">Kudar</button>
+            </div>
+            <ul id="todoList"></ul>
+        </div>
+    </div>
+
+    <script>
+        // 1. Saacadda (Clock Logic)
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').innerText = `${h}:${m}:${s}`;
+            
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('dateText').innerText = now.toLocaleDateString('so-SO', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 2. Xisaabiyaha (Calc Logic)
+        const display = document.getElementById('display');
+        function appendToDisplay(val) { display.value += val; }
+        function clearDisplay() { display.value = ""; }
+        function deleteLast() { display.value = display.value.slice(0, -1); }
+        function calculate() {
+            try { display.value = eval(display.value); }
+            catch { display.value = "Khalad"; setTimeout(clearDisplay, 1000); }
+        }
+
+        // 3. Todo App (Soomaali & LocalStorage)
+        const todoInput = document.getElementById('todoInput');
+        const todoList = document.getElementById('todoList');
+
+        document.addEventListener('DOMContentLoaded', loadTodos);
+
+        function addTodo() {
+            if (todoInput.value === "") return;
+            const task = todoInput.value;
+            renderTodo(task);
+            saveLocal(task);
+            todoInput.value = "";
+        }
+
+        function renderTodo(task) {
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${task}</span> <button class="del-task" onclick="removeTodo(this)">Tirtir</button>`;
+            li.addEventListener('click', (e) => {
+                if(e.target.tagName !== 'BUTTON') li.classList.toggle('done');
+            });
+            todoList.appendChild(li);
+        }
+
+        function saveLocal(task) {
+            let tasks = localStorage.getItem('myTasks') ? JSON.parse(localStorage.getItem('myTasks')) : [];
+            tasks.push(task);
+            localStorage.setItem('myTasks', JSON.stringify(tasks));
+        }
+
+        function loadTodos() {
+            let tasks = localStorage.getItem('myTasks') ? JSON.parse(localStorage.getItem('myTasks')) : [];
+            tasks.forEach(t => renderTodo(t));
+        }
+
+        function removeTodo(btn) {
+            const li = btn.parentElement;
+            const text = li.querySelector('span').innerText;
+            li.remove();
+            let tasks = JSON.parse(localStorage.getItem('myTasks'));
+            localStorage.setItem('myTasks', JSON.stringify(tasks.filter(t => t !== text)));
+        }
+    </script>
+</body>
+</html>
